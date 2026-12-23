@@ -168,7 +168,7 @@ a { color: inherit; }
 .site-footer { background: var(--bg-footer); padding: 48px 0 110px; }
 .footer-cols { display: flex; gap: 44px; flex-wrap: wrap; }
 .footer-cols h4 { font-size: 16px; font-weight: 800; margin-bottom: 22px; }
-.f-locations { flex: 1 1 400px; max-width: 500px; }
+.f-locations { flex: 1 1 400px; max-width: 460px; }
 .f-locations .loc { display: flex; gap: 13px; font-size: 16px; font-weight: 300; line-height: 1.55; margin-bottom: 24px; }
 .f-locations .loc img { width: 20px; height: 14px; margin-top: 4px; flex: 0 0 auto; }
 .f-links { flex: 0 0 170px; }
@@ -176,6 +176,14 @@ a { color: inherit; }
 .f-contact { flex: 1 1 200px; }
 .f-contact .mail { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 300; }
 .f-contact .mail img { width: 22px; }
+.btn-denuncias { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 3px 3px 3px 13px;
+  border: 2px solid var(--green-cta); border-radius: 999px; background: #fff; color: var(--green-cta);
+  font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+.btn-denuncias .sobre { width: 26px; height: 17px; flex-shrink: 0; }
+.btn-denuncias .ok { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+  border-radius: 50%; background: var(--green-bright); flex-shrink: 0; margin-left: 4px; }
+.btn-denuncias .ok svg { width: 18px; height: 18px; }
+.btn-denuncias:hover { background: var(--green-cta); color: #fff; }
 
 .page-tail { height: 280px; background: var(--bg-gray); border-top: 1px solid #D6D6D6; }
 

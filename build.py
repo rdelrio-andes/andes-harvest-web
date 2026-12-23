@@ -222,6 +222,7 @@ def footer(lang):
     <div class="f-contact">
       <h4>{heads[2]}</h4>
       <div class="mail"><img src="{I(ENVELOPE)}" alt=""><a class="eml" href="{U["contact"] if lang == "en" else U["contact_es"]}#contacto" data-u="sales" data-d="andesharvest.com">sales [at] andesharvest.com</a></div>
+      <a class="btn-denuncias" href="{CANAL_DENUNCIAS}">{SOBRE_SVG}<span>{"Whistleblower channel" if lang == "en" else "Canal de denuncias"}</span><span class="ok">{CHECK_SVG}</span></a>
     </div>
   </div>
 </footer>
@@ -874,6 +875,20 @@ REG_CONTACTO = [
 
 
 # ---------------------------------------------------------------- redirecciones
+# Canal de denuncias (Ricardo, 23-12-2026): el pie de pagina enlaza a una direccion propia que lleva al formulario
+# de Buk, asi la direccion de Buk no queda a la vista y se puede dar andesharvest.com/canal-de-denuncias en papeles.
+# El formulario no se puede meter dentro del sitio (Buk lo bloquea, trae reCAPTCHA y codigo de seguridad propios) y
+# no conviene que la denuncia pase por sistemas de la empresa: va directo de quien denuncia a Buk.
+CANAL_DENUNCIAS = "/canal-de-denuncias/"
+# Boton del pie con el estilo que pidio Ricardo (pastilla con sobre y visto bueno), dibujado en el propio sitio.
+SOBRE_SVG = ('<svg class="sobre" viewBox="0 0 34 22" aria-hidden="true"><g fill="none" stroke="currentColor" '
+             'stroke-width="1.6" stroke-linejoin="round"><rect x="9" y="1" width="24" height="20" rx="1.5"/>'
+             '<path d="M9.5 2l11.5 9.5L32.5 2"/><path d="M1 6h5M3 11h3M1 16h5" stroke-linecap="round"/></g></svg>')
+CHECK_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" '
+             'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+BUK_DENUNCIAS = "https://andesharvest.buk.cl/partner_complaint/tickets/new"
+
+
 def escribir_redirecciones():
     """Rutas que ya no son pagina y llevan a otra.
 
@@ -882,13 +897,14 @@ def escribir_redirecciones():
     asi que se publica en su lugar una que manda a Contacto (Ricardo: «llevala a
     Contacto»). No entran al sitemap y piden no indexarse.
     """
-    destinos = {"/register/": U["contact"], "/registro/": U["contact_es"]}
+    destinos = {"/register/": U["contact"], "/registro/": U["contact_es"], CANAL_DENUNCIAS: BUK_DENUNCIAS}
     for ruta, destino in destinos.items():
+        canonica = destino if destino.startswith("http") else SITIO + destino
         html = f"""<!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <title>Andes Harvest</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="{SITIO}{destino}">
+<link rel="canonical" href="{canonica}">
 <meta http-equiv="refresh" content="0; url={destino}">
 <script>location.replace("{destino}");</script>
 </head><body><a href="{destino}">Andes Harvest</a></body></html>
