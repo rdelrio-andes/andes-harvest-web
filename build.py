@@ -208,7 +208,7 @@ def footer(lang):
     </div>
     <div class="f-contact">
       <h4>{heads[2]}</h4>
-      <div class="mail"><img src="{I(ENVELOPE)}" alt=""><a href="mailto:sales@andesharvest.com">sales@andesharvest.com</a></div>
+      <div class="mail"><img src="{I(ENVELOPE)}" alt=""><a class="eml" data-u="sales" data-d="andesharvest.com">sales [at] andesharvest.com</a></div>
     </div>
   </div>
 </footer>
@@ -726,9 +726,9 @@ def build_contact(lang):
 {footer(lang)}'''
     title = f"Contact us | {MARCA}" if en else f"Contacto | {MARCA}"
     desc = ("Offices in Santiago (Chile), Santa Cruz de la Sierra (Bolivia) and "
-            "Salta (Argentina). Write to sales@andesharvest.com." if en else
+            "Salta (Argentina). Write to our sales team." if en else
             "Oficinas en Santiago (Chile), Santa Cruz de la Sierra (Bolivia) y "
-            "Salta (Argentina). Escríbenos a sales@andesharvest.com.")
+            "Salta (Argentina). Escríbenos a nuestro equipo comercial.")
     write(U["contact"] if en else U["contact_es"],
           page(title, body, lang, desc,
                url=U["contact"] if en else U["contact_es"],
