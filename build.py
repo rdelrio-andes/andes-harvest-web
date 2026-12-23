@@ -854,6 +854,33 @@ REG_CONTACTO = [
 ]
 
 
+# ---------------------------------------------------------------- redirecciones
+def escribir_redirecciones():
+    """Rutas que ya no son pagina y llevan a otra.
+
+    /register y /registro eran el registro de clientes, quitado el 23-12-2026.
+    Render siguio entregando la pagina vieja aunque ya no estuviera en `public/`,
+    asi que se publica en su lugar una que manda a Contacto (Ricardo: «llevala a
+    Contacto»). No entran al sitemap y piden no indexarse.
+    """
+    destinos = {"/register/": U["contact"], "/registro/": U["contact_es"]}
+    for ruta, destino in destinos.items():
+        html = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Andes Harvest</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITIO}{destino}">
+<meta http-equiv="refresh" content="0; url={destino}">
+<script>location.replace("{destino}");</script>
+</head><body><a href="{destino}">Andes Harvest</a></body></html>
+"""
+        carpeta = os.path.join(PUB, ruta.strip("/"))
+        os.makedirs(carpeta, exist_ok=True)
+        with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as fh:
+            fh.write(html)
+    print("✓ redirecciones: %s" % ", ".join(destinos))
+
+
 # ---------------------------------------------------------------- main
 if __name__ == "__main__":
     for lang in ("en", "es"):
@@ -864,5 +891,6 @@ if __name__ == "__main__":
         build_contact(lang)
     build_product_pages()
     escribir_iconos()
+    escribir_redirecciones()
     escribir_sitemap()
     print("Listo.")
