@@ -6,8 +6,7 @@ function correoVentas() {
 }
 document.querySelectorAll("a.eml").forEach(function (a) {
   var c = [a.getAttribute("data-u"), a.getAttribute("data-d")].join(String.fromCharCode(64));
-  a.textContent = c;
-  a.setAttribute("href", "mailto:" + c);
+  a.textContent = c;   // el enlace lleva al formulario de contacto, no abre el correo (Ricardo, 23-12-2026)
 });
 
 // Formulario de contacto: el mensaje se envia al CMS (cms.andesharvest.com), que

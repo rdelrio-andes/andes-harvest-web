@@ -176,12 +176,12 @@ def header(lang, active, en_url=None, es_url=None):
 
 
 ADDR_EN = [
-    ("Av. Del Valle 577 of 204, Huechuraba, Santiago, Chile<br>Phone: 56 2 2754 4100&nbsp;&nbsp;&nbsp;&nbsp;Fax: 56 2 2754 4199", FLAG_CL),
+    ("Av. Del Valle 577 of 202, Huechuraba, Santiago, Chile<br>Phone: 56 2 2754 4100&nbsp;&nbsp;&nbsp;&nbsp;Fax: 56 2 2754 4199", FLAG_CL),
     ("C/Claveles 522 - Bo. Sirari - UV 58 Mz 42 Santa Cruz de la Sierra. Bolivia. Phone: +591 75020618", FLAG_BO),
     ("Av. Entre Ríos 736, 4400 Salta, Ciudad de Salta,<br>Salta, Argentina&nbsp;&nbsp;Phone: 54 9 387 766 6440", FLAG_AR),
 ]
 ADDR_ES = [
-    ("Av. Del Valle 577 of 204, Huechuraba, Santiago, Chile<br>Teléfono: 56 2 2754 4100&nbsp;&nbsp;&nbsp;&nbsp;Fax: 56 2 2754 4199", FLAG_CL),
+    ("Av. Del Valle 577 of 202, Huechuraba, Santiago, Chile<br>Teléfono: 56 2 2754 4100&nbsp;&nbsp;&nbsp;&nbsp;Fax: 56 2 2754 4199", FLAG_CL),
     ("C/Claveles 522 - Bo. Sirari - UV 58 Mz 42 Santa Cruz de la Sierra. Bolivia. Teléfono: +591 75020618", FLAG_BO),
     ("Av. Entre Ríos 736, 4400 Salta, Ciudad de Salta,<br>Salta, Argentina&nbsp;&nbsp;Teléfono: 54 9 387 766 6440", FLAG_AR),
 ]
@@ -213,7 +213,7 @@ def footer(lang):
     </div>
     <div class="f-contact">
       <h4>{heads[2]}</h4>
-      <div class="mail"><img src="{I(ENVELOPE)}" alt=""><a class="eml" data-u="sales" data-d="andesharvest.com">sales [at] andesharvest.com</a></div>
+      <div class="mail"><img src="{I(ENVELOPE)}" alt=""><a class="eml" href="{U["contact"] if lang == "en" else U["contact_es"]}#contacto" data-u="sales" data-d="andesharvest.com">sales [at] andesharvest.com</a></div>
     </div>
   </div>
 </footer>
@@ -221,18 +221,20 @@ def footer(lang):
 
 
 def contact_block(title, *, gray_title=False, gray_bg=False, btn="Send email",
-                  success="¡Gracias! Mensaje enviado.", msg_ph="Message", form=True):
+                  success="¡Gracias! Mensaje enviado.", msg_ph="Message", form=True,
+                  ph=("Name *", "Email *", "Subject")):
     tcls = "contact-title light" if gray_title else "contact-title"
     scls = "contact-section gray" if gray_bg else "contact-section"
     form_html = f'''
     <form class="contact-form" action="#" method="post" data-api="{API_CONTACTO}">
-      <input type="text" name="name" placeholder="Name *" required>
-      <input type="email" name="email" placeholder="Email *" required>
-      <input type="text" name="subject" placeholder="Subject">
+      <input type="text" name="name" placeholder="{ph[0]}" required>
+      <input type="email" name="email" placeholder="{ph[1]}" required>
+      <input type="text" name="subject" placeholder="{ph[2]}">
       <textarea name="message" placeholder="{msg_ph}"></textarea>
       <div class="send-row"><span class="form-note">{success}</span><button type="submit">{btn}</button></div>
     </form>''' if form else ""
-    return f'''<section class="{scls}">
+    ancla = ' id="contacto"' if form else ""
+    return f'''<section class="{scls}"{ancla}>
   <div class="container">
     <h2 class="{tcls}">{title}</h2>{form_html}
   </div>
@@ -718,10 +720,13 @@ def build_contact(lang):
     en = lang == "en"
     # La página de contacto ES del sitio original usa el nav EN y el hero EN;
     # solo cambian el footer y el idioma activo del selector.
+    # Desde el 23-12-2026 la pagina ES tambien tiene formulario, en espanol (Ricardo).
     contact = contact_block(
         "Do you want to know more about our service and products? Contact us",
-        gray_title=True, btn="Send", success="¡Bien! Mensaje recibido", msg_ph="message",
-        form=en)
+        gray_title=True, btn="Send", success="¡Bien! Mensaje recibido", msg_ph="message") if en else contact_block(
+        "¿Quieres saber más de nuestros productos y servicios? Contáctanos",
+        gray_title=True, btn="Enviar", success="¡Bien! Mensaje recibido", msg_ph="Mensaje",
+        ph=("Nombre *", "Correo *", "Asunto"))
     body = f'''{header("en", "contact", U["contact"], U["contact_es"]) if en else header_contact_es()}
 <section class="photo-hero" style="height:275px">
   <img src="{I("fb1c7d23d84a")}" alt="">
