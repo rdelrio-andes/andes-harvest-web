@@ -108,6 +108,11 @@ a { color: inherit; }
 .contact-form .send-row { text-align: right; }
 .contact-form .form-note { font-size: 14px; color: #13D68F; margin-right: 14px; visibility: hidden; }
 .contact-form .form-note.show { visibility: visible; }
+.contact-form .form-note.error { color: #D64545; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact-form .captcha-box { margin: 4px 0 10px; }
+.contact-form .captcha-box:empty { margin: 0; }
+.contact-form .captcha-q { display: block; font-size: 14px; color: #555; margin: 4px 0 6px; }
 .contact-form button {
   background: var(--green-bright); color: #fff; border: 0; font-family: var(--font-body);
   font-weight: 300; font-size: 20px; padding: 6px 18px; cursor: pointer;

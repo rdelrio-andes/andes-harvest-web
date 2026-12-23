@@ -33,6 +33,11 @@ def src2local(src):
     return "/assets/img/" + IMGMAP[m.group(1)]
 
 
+# El formulario de contacto manda el mensaje al CMS, que lo reenvia a ventas con
+# captcha (Ricardo, 23-12-2026). Antes solo abria el programa de correo del
+# visitante. Se puede apuntar a otro CMS para probar con API_CONTACTO.
+API_CONTACTO = os.environ.get("API_CONTACTO", "https://cms.andesharvest.com/api/contacto-web")
+
 # ---------------------------------------------------------------- URLs
 U = {
     "home": "/", "company": "/copia-de-compañia-1/", "products": "/copia-de-productos/",
@@ -220,7 +225,7 @@ def contact_block(title, *, gray_title=False, gray_bg=False, btn="Send email",
     tcls = "contact-title light" if gray_title else "contact-title"
     scls = "contact-section gray" if gray_bg else "contact-section"
     form_html = f'''
-    <form class="contact-form" action="#" method="post">
+    <form class="contact-form" action="#" method="post" data-api="{API_CONTACTO}">
       <input type="text" name="name" placeholder="Name *" required>
       <input type="email" name="email" placeholder="Email *" required>
       <input type="text" name="subject" placeholder="Subject">
