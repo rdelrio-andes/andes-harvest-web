@@ -149,6 +149,14 @@ def logo_img():
             f'sizes="(max-width: 700px) 78vw, 343px" alt="Andes Harvest">')
 
 
+# Ancho FIJO de cada opcion del menu, en px, medido con la letra del sitio (Mulish) y en su version activa
+# (negrita). Asi el menu no se corre ni al cambiar de pagina ni mientras el navegador carga la letra: antes se
+# dibujaba un instante con la letra de reemplazo, mas angosta, y saltaba al llegar la buena (Ricardo, 23-12-2026).
+# Si se cambia un texto del menu, hay que medirlo y agregarlo aca (si falta, el build se cae y avisa).
+ANCHO_MENU = {"Home": 64, "Company": 91, "Products": 92, "Distribution": 114, "Contact us": 107,
+              "Inicio": 60, "Compañía": 96, "Productos": 102, "Distribución": 115, "Contáctanos": 122}
+
+
 def header(lang, active, en_url=None, es_url=None):
     en_url = en_url or U["home"]
     es_url = es_url or U["home_es"]
@@ -162,7 +170,7 @@ def header(lang, active, en_url=None, es_url=None):
         if key in ("company", "dist"):
             cls.append("boxed")
         c = f' class="{" ".join(cls)}"' if cls else ""
-        items.append(f'      <a href="{url}"{c} data-t="{label}">{label}</a>')
+        items.append(f'      <a href="{url}"{c} data-t="{label}" style="width:{ANCHO_MENU[label]}px">{label}</a>')
     home_url = U["home"] if lang == "en" else U["home_es"]
     return f'''<header class="site-header">
   <div class="lang-bar"><a href="{en_url}"{en_cls}>ENGLISH</a><span class="sep">I</span><a href="{es_url}"{es_cls}>ESPAÑOL</a></div>
@@ -276,6 +284,7 @@ def page(title, body, lang="en", desc="", url=None, alt=None, og=None):
 <meta property="og:image" content="{foto}">
 <meta property="og:locale" content="{locale}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/mulish-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>

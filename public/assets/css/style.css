@@ -18,7 +18,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }  /* barra de desplazamiento siempre: que no corra la pagina al cargar */
 
 body {
   font-family: var(--font-body);
@@ -35,7 +35,7 @@ a { color: inherit; }
 
 /* ---------- Header ---------- */
 .site-header { background: #fff; border-bottom: 3px solid var(--green-bright); }
-.lang-bar { max-width: 980px; margin: 0 auto; padding: 9px 20px 0; text-align: right; font-size: 11px; letter-spacing: .4px; }
+.lang-bar { max-width: 980px; margin: 0 auto; padding: 9px 20px 0; text-align: right; font-size: 11px; letter-spacing: .4px; line-height: 15px; height: 24px; box-sizing: border-box; }
 .lang-bar a { text-decoration: none; color: #8A878A; font-weight: 300; }
 .lang-bar a.active { color: var(--green-cta); font-weight: 800; }
 .lang-bar .sep { color: #8A878A; margin: 0 8px; font-weight: 300; }
@@ -49,7 +49,7 @@ a { color: inherit; }
 /* El menu no se mueve al cambiar de pagina (Ricardo, 23-12-2026): la opcion activa va en negrita y mas grande,
    asi que era mas ancha y empujaba a las demas. Cada opcion reserva desde ya el ancho de su version activa
    (el ::after invisible) y todas tienen el mismo alto de linea. */
-.main-nav a { display: inline-flex; flex-direction: column; align-items: center; line-height: 22px; }
+.main-nav a { display: inline-flex; flex-direction: column; align-items: center; line-height: 22px; height: 32px; justify-content: center; box-sizing: border-box; flex-shrink: 0; overflow: hidden; }
 .main-nav a::after { content: attr(data-t); font-weight: 800; font-size: 16px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 
 /* ---------- Hero (home) ---------- */
