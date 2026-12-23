@@ -83,6 +83,7 @@ document.querySelectorAll("a.eml").forEach(function (a) {
           estado.modo = j.modo;
           caja.innerHTML = "";
           if (j.modo === "turnstile") {
+            caja.classList.add("cf");   // la casilla de Cloudflare va centrada en el formulario
             return cargarTurnstile().then(function () {
               estado.widget = window.turnstile.render(caja, {
                 sitekey: j.siteKey, language: ES ? "es" : "en",

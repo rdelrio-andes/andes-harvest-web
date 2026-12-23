@@ -112,6 +112,7 @@ a { color: inherit; }
 .contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact-form .captcha-box { margin: 4px 0 10px; }
 .contact-form .captcha-box:empty { margin: 0; }
+.contact-form .captcha-box.cf { display: flex; justify-content: center; }
 .contact-form .captcha-q { display: block; font-size: 14px; color: #555; margin: 4px 0 6px; }
 .contact-form button {
   background: var(--green-bright); color: #fff; border: 0; font-family: var(--font-body);
