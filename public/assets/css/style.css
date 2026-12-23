@@ -46,6 +46,11 @@ a { color: inherit; }
 .main-nav a.boxed { background: #F5F5F5; }
 .main-nav a.active { color: var(--green-cta); font-weight: 800; font-size: 16px; }
 .main-nav a:hover { color: var(--green-dark); }
+/* El menu no se mueve al cambiar de pagina (Ricardo, 23-12-2026): la opcion activa va en negrita y mas grande,
+   asi que era mas ancha y empujaba a las demas. Cada opcion reserva desde ya el ancho de su version activa
+   (el ::after invisible) y todas tienen el mismo alto de linea. */
+.main-nav a { display: inline-flex; flex-direction: column; align-items: center; line-height: 22px; }
+.main-nav a::after { content: attr(data-t); font-weight: 800; font-size: 16px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 
 /* ---------- Hero (home) ---------- */
 .hero { position: relative; min-height: 298px; overflow: hidden; }

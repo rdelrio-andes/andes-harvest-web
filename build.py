@@ -162,7 +162,7 @@ def header(lang, active, en_url=None, es_url=None):
         if key in ("company", "dist"):
             cls.append("boxed")
         c = f' class="{" ".join(cls)}"' if cls else ""
-        items.append(f'      <a href="{url}"{c}>{label}</a>')
+        items.append(f'      <a href="{url}"{c} data-t="{label}">{label}</a>')
     home_url = U["home"] if lang == "en" else U["home_es"]
     return f'''<header class="site-header">
   <div class="lang-bar"><a href="{en_url}"{en_cls}>ENGLISH</a><span class="sep">I</span><a href="{es_url}"{es_cls}>ESPAÑOL</a></div>
